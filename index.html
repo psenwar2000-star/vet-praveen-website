@@ -830,6 +830,37 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
   font-family:'Baloo 2';font-weight:800;font-size:1.14rem;padding:12px 6px;border-radius:999px;min-height:58px;white-space:nowrap;
   background:transparent;color:var(--muted)}
 .nav-btn.active{background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;box-shadow:0 10px 24px rgba(91,33,182,.35)}
+
+/* ===== floating cow chatbot : छोटा help button, side में ===== */
+.cow-chat-btn{position:fixed;right:14px;z-index:70;display:flex;align-items:center;gap:7px;border:0;cursor:pointer;
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;font-family:'Baloo 2';font-weight:800;font-size:1rem;
+  padding:8px 16px 8px 9px;border-radius:999px;min-height:54px;box-shadow:0 16px 36px rgba(91,33,182,.42)}
+.cow-chat-btn:active{transform:scale(.96)}
+.cow-chat-btn svg{width:38px;height:38px;flex-shrink:0}
+.cow-chat-panel{position:fixed;right:14px;z-index:71;width:min(340px,calc(100vw - 28px));display:none;flex-direction:column;
+  bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:min(520px,calc(100dvh - 220px));background:#fff;border:1.5px solid var(--lav2);border-radius:24px;
+  box-shadow:0 28px 60px rgba(42,16,96,.32);overflow:hidden}
+.cow-chat-panel.open{display:flex}
+.cow-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;
+  background:linear-gradient(135deg,var(--purple2),var(--purple))}
+.cow-chat-head svg{width:40px;height:40px;flex-shrink:0}
+.cow-chat-head b{font-family:'Baloo 2';font-size:1.12rem;line-height:1.15;display:block}
+.cow-chat-head small{opacity:.88;font-size:.84rem}
+.cow-chat-close{margin-left:auto;border:0;background:rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:50%;
+  font-size:1.15rem;cursor:pointer;flex-shrink:0}
+.cow-chat-body{padding:14px;overflow-y:auto}
+.cow-chat-msg{background:var(--lav);border-radius:16px 16px 16px 5px;padding:11px 14px;font-size:1rem;line-height:1.5;white-space:pre-line}
+.cow-chat-opts{display:grid;gap:9px;margin-top:13px}
+.cow-chat-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;background:#fff;color:var(--ink);
+  border:1.5px solid var(--lav2);border-radius:16px;padding:12px 14px;font-weight:700;font-size:1.02rem;min-height:52px;font-family:inherit}
+.cow-chat-opt:hover{background:#f6f2ff}
+.cow-chat-opt:active{transform:scale(.98)}
+.cow-chat-opt .ic{font-size:1.25rem;flex-shrink:0}
+.cow-chat-back{border:0;background:none;color:var(--purple);font-weight:800;font-size:.98rem;cursor:pointer;
+  padding:10px 4px 2px;font-family:inherit;text-align:left}
+@media(max-width:430px){.cow-chat-btn{right:10px;padding-right:13px}.cow-chat-panel{right:10px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero,.marquee-track,.tagline .w,.voice-btn.listening{animation:none}
@@ -1144,6 +1175,36 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
 
   <p class="disclaimer" data-i18n="toolsDisclaimer"><b>ध्यान दो:</b> ये tools सिर्फ़ अंदाज़ा और जानकारी के लिए हैं। पक्की जाँच और इलाज डॉक्टर से ही कराओ — बिना जाँच कोई hormone या दवाई मत लगवाओ।</p>
 </div></section>
+
+<!-- floating cow chatbot -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cowLogo" viewBox="0 0 64 64">
+  <path d="M16 17Q7 12 4 3q9 1 15 8z" fill="#f5d9a8"/><path d="M48 17q9-5 12-14-9 1-15 8z" fill="#f5d9a8"/>
+  <ellipse cx="10" cy="27" rx="9" ry="5.5" fill="#fff" transform="rotate(-24 10 27)"/>
+  <ellipse cx="54" cy="27" rx="9" ry="5.5" fill="#fff" transform="rotate(24 54 27)"/>
+  <ellipse cx="11" cy="27" rx="5" ry="3" fill="#ffd9e3" transform="rotate(-24 11 27)"/>
+  <ellipse cx="53" cy="27" rx="5" ry="3" fill="#ffd9e3" transform="rotate(24 53 27)"/>
+  <ellipse cx="32" cy="34" rx="19" ry="21" fill="#fff"/>
+  <ellipse cx="22" cy="23" rx="7.5" ry="5" fill="#ddd2ff"/>
+  <circle cx="25" cy="32" r="2.7" fill="#171221"/><circle cx="39" cy="32" r="2.7" fill="#171221"/>
+  <circle cx="26" cy="31" r=".9" fill="#fff"/><circle cx="40" cy="31" r=".9" fill="#fff"/>
+  <ellipse cx="32" cy="46" rx="11" ry="8" fill="#ffd9e3"/>
+  <ellipse cx="28" cy="46" rx="1.9" ry="2.7" fill="#c2567a"/><ellipse cx="36" cy="46" rx="1.9" ry="2.7" fill="#c2567a"/>
+  <circle cx="32" cy="59" r="4" fill="#fbbf24"/>
+</symbol></svg>
+<button class="cow-chat-btn" id="cowChatBtn" type="button" aria-expanded="false" aria-controls="cowChatPanel" aria-label="मदद — Vet Praveen chatbot खोलो">
+  <svg aria-hidden="true"><use href="#cowLogo"/></svg><span>मदद</span>
+</button>
+<div class="cow-chat-panel" id="cowChatPanel" role="dialog" aria-label="Vet Praveen मदद chatbot">
+  <div class="cow-chat-head">
+    <svg aria-hidden="true"><use href="#cowLogo"/></svg>
+    <span><b>नमस्ते! मैं गौरी 🐮</b><small>Vet Praveen — पहले वजह, फिर इलाज</small></span>
+    <button class="cow-chat-close" id="cowChatClose" type="button" aria-label="Chatbot बंद करो">✕</button>
+  </div>
+  <div class="cow-chat-body">
+    <div class="cow-chat-msg" id="cowChatMsg"></div>
+    <div class="cow-chat-opts" id="cowChatOpts"></div>
+  </div>
+</div>
 
 <nav class="bottom-nav" data-i18n-aria="navAria" aria-label="होमपेज, Feed या पशुपालन Tools"><div class="bottom-nav-in">
   <button class="nav-btn active" id="tabMain" type="button" aria-pressed="true">
@@ -2090,6 +2151,87 @@ document.addEventListener('click',function(e){
 document.addEventListener('submit',function(e){
   if(typeof gtag==='function'&&e.target&&e.target.id){gtag('event','calculator_use',{calculator_name:e.target.id});}
 },true);
+</script>
+<script>
+/* ===== floating cow chatbot : Hindi button flow, इलाज/dose नहीं बताता ===== */
+(function(){
+  /* TODO: Google Form बनते ही उसका link यहाँ डालो — तब तक placeholder message दिखेगा */
+  var CONTACT_FORM_URL='';
+  var WA_CHANNEL='https://whatsapp.com/channel/0029Vb9z4KkGOj9eVyAC6Z0n';
+  var btn=document.getElementById('cowChatBtn'),panel=document.getElementById('cowChatPanel'),
+      msg=document.getElementById('cowChatMsg'),opts=document.getElementById('cowChatOpts');
+  function setOpen(open){
+    panel.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(open)home();
+  }
+  btn.addEventListener('click',function(){setOpen(!panel.classList.contains('open'));});
+  document.getElementById('cowChatClose').addEventListener('click',function(){setOpen(false);btn.focus();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&panel.classList.contains('open')){setOpen(false);btn.focus();}
+  });
+  function show(text,options,back){
+    msg.textContent=text;opts.innerHTML='';
+    options.forEach(function(o){
+      var el=document.createElement(o.href?'a':'button');
+      el.className='cow-chat-opt';
+      if(o.href){el.href=o.href;el.target='_blank';el.rel='noopener';}
+      else{el.type='button';el.addEventListener('click',o.onClick);}
+      el.innerHTML='<span class="ic" aria-hidden="true">'+o.icon+'</span><span>'+o.label+'</span>';
+      opts.appendChild(el);
+    });
+    if(back){
+      var b=document.createElement('button');b.type='button';b.className='cow-chat-back';
+      b.textContent='← वापस';b.addEventListener('click',home);opts.appendChild(b);
+    }
+  }
+  function home(){
+    show('नमस्ते पशुपालक भाई! 🙏 मैं गौरी हूँ। बताओ, क्या चाहिए?',[
+      {icon:'🎥',label:'वीडियो देखना है',onClick:video},
+      {icon:'🧮',label:'हिसाब करना है (Calculator)',onClick:function(){
+        setOpen(false);document.getElementById('tabTools').click();
+      }},
+      {icon:'🌿',label:'NDDB घरेलू उपचार',onClick:nddb},
+      {icon:'✉️',label:'Contact / Feedback / Query',onClick:contact},
+      {icon:'💬',label:'WhatsApp Channel join करो',href:WA_CHANNEL}
+    ],false);
+  }
+  function video(){
+    show('कौन-सी series देखोगे? रोज़ शाम 6:25 बजे नया Episode आता है।',[
+      {icon:'▶️',label:'रिपीट ब्रीडिंग Series',href:'https://www.youtube.com/playlist?list=PLMJ21RVNgzPI'},
+      {icon:'🐃',label:'Case Diary — असली Case',href:'https://www.youtube.com/playlist?list=PLVW6AH7NzTdg'}
+    ],true);
+  }
+  function nddb(){
+    show('NDDB (राष्ट्रीय डेयरी विकास बोर्ड) की घरेलू उपचार जानकारी — पहले वजह समझो। गंभीर हालत में डॉक्टर को ही दिखाओ। किस बारे में जानना है?',[
+      {icon:'🥛',label:'थनैला (Mastitis)',onClick:function(){topic(
+        'थन साफ़ और सूखा रखो, दूध निकालने से पहले-बाद हाथ और थन धोओ। बीमार थन का दूध अलग निकालो, बछड़े को मत पिलाओ। थन गरम, सूजा या दूध में छीछड़े हों तो डॉक्टर को तुरंत दिखाओ।');}},
+      {icon:'🎈',label:'पेट फूलना (अफारा)',onClick:function(){topic(
+        'हरा चारा एकदम ज़्यादा खाने से पेट फूलता है। पशु को चलाओ, आगे का हिस्सा ऊँचा रखो और मुँह में लकड़ी/रस्सी का गुच्छा रखकर डकार लाने की कोशिश करो। साँस फूले या पशु गिरे तो डॉक्टर को तुरंत बुलाओ।');}},
+      {icon:'💩',label:'दस्त',onClick:function(){topic(
+        'साफ़ पानी बार-बार पिलाओ, खराब/सड़ा चारा बंद करो और हल्का सूखा चारा दो। बछड़े को दस्त हों, खून आए या पशु सुस्त पड़े तो डॉक्टर को तुरंत दिखाओ।');}},
+      {icon:'🌡️',label:'बुखार',onClick:function(){topic(
+        'पशु को छाँव में रखो, साफ़ पानी पिलाओ और शरीर पर गीला कपड़ा फेरो। खाना बंद कर दे, काँपे या बुखार न उतरे तो डॉक्टर को दिखाओ — बिना जाँच दवाई मत दो।');}}
+    ],true);
+  }
+  function topic(text){
+    show(text+'\n\n⚠️ ये सिर्फ़ जानकारी है, इलाज नहीं। दवाई की मात्रा (dose) यहाँ नहीं बताई जाती — पक्का इलाज डॉक्टर ही करेगा।',[
+      {icon:'💬',label:'WhatsApp Channel join करो',href:WA_CHANNEL},
+      {icon:'✉️',label:'अपना सवाल भेजो',onClick:contact}
+    ],true);
+  }
+  function contact(){
+    if(CONTACT_FORM_URL){
+      show('नीचे button से form खोलो — नाम, गाँव और अपना सवाल/feedback लिखकर भेज दो।',[
+        {icon:'✉️',label:'Contact / Feedback Form खोलो',href:CONTACT_FORM_URL}
+      ],true);
+    }else{
+      show('Contact / Feedback form जल्द जुड़ रहा है। तब तक WhatsApp Channel से जुड़ो, वहाँ रोज़ जानकारी मिलती है।',[
+        {icon:'💬',label:'WhatsApp Channel join करो',href:WA_CHANNEL}
+      ],true);
+    }
+  }
+})();
 </script>
 </body>
 </html>
