@@ -1,0 +1,40 @@
+name: Unpack website assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack assets into assets folder
+        run: |
+          set -euxo pipefail
+          rm -rf /tmp/unpacked assets
+          mkdir -p /tmp/unpacked assets
+          unzip -o vet-website-assets.zip -d /tmp/unpacked
+          echo "Zip contents:"
+          find /tmp/unpacked -type f | sort
+          SRC=$(find /tmp/unpacked -type d -name assets | head -n 1)
+          if [ -n "$SRC" ]; then
+            cp -R "$SRC"/. assets/
+          else
+            cp -R /tmp/unpacked/. assets/
+            if [ -d assets/assets ]; then cp -R assets/assets/. assets/ && rm -rf assets/assets; fi
+          fi
+          rm -rf assets/__MACOSX
+          find assets -name .DS_Store -delete
+          echo "Assets now in repo:"
+          find assets -type f | sort
+          test -n "$(find assets -type f -print -quit)"
+      - name: Commit assets and remove zip and workflow
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f vet-website-assets.zip .github/workflows/unpack-assets.yml
+          git add assets
+          git status --short
+          git commit -m "Add website assets (photos and icons)"
+          git push
