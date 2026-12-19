@@ -1,0 +1,28 @@
+name: Daily website check
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # roz subah 7:00 IST (01:30 UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Website check + sitemap/status refresh
+        run: python3 scripts/daily_check.py
+      - name: Commit refreshed files (if changed)
+        run: |
+          git config user.name "vetpraveen-auto"
+          git config user.email "actions@users.noreply.github.com"
+          git add sitemap.xml status.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Daily website check: refresh sitemap and status"
+            git push
+          fi
