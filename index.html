@@ -840,7 +840,7 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
 .cow-chat-btn svg{width:38px;height:38px;flex-shrink:0}
 .cow-chat-panel{position:fixed;right:14px;z-index:71;width:min(340px,calc(100vw - 28px));display:none;flex-direction:column;
   bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  max-height:min(520px,calc(100dvh - 220px));background:#fff;border:1.5px solid var(--lav2);border-radius:24px;
+  max-height:min(620px,calc(100dvh - 190px));background:#fff;border:1.5px solid var(--lav2);border-radius:24px;
   box-shadow:0 28px 60px rgba(42,16,96,.32);overflow:hidden}
 .cow-chat-panel.open{display:flex}
 .cow-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;
@@ -860,6 +860,13 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
 .cow-chat-opt .ic{font-size:1.25rem;flex-shrink:0}
 .cow-chat-back{border:0;background:none;color:var(--purple);font-weight:800;font-size:.98rem;cursor:pointer;
   padding:10px 4px 2px;font-family:inherit;text-align:left}
+.cow-chat-ask{display:flex;gap:8px;padding:11px 12px;border-top:1.5px solid var(--lav2);background:#fbf9ff}
+.cow-chat-ask input{flex:1;min-width:0;border:1.5px solid var(--lav2);border-radius:999px;padding:11px 14px;
+  font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.cow-chat-ask input:focus{outline:3px solid rgba(124,58,237,.28);border-color:var(--purple2)}
+.cow-chat-ask button{border:0;border-radius:999px;padding:0 17px;cursor:pointer;color:#fff;font-family:'Baloo 2';
+  font-weight:800;font-size:1rem;background:linear-gradient(135deg,var(--purple2),var(--purple));min-height:48px}
+.cow-chat-ask button:active{transform:scale(.96)}
 @media(max-width:430px){.cow-chat-btn{right:10px;padding-right:13px}.cow-chat-panel{right:10px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1204,6 +1211,12 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
     <div class="cow-chat-msg" id="cowChatMsg"></div>
     <div class="cow-chat-opts" id="cowChatOpts"></div>
   </div>
+  <form class="cow-chat-ask" id="cowChatAsk">
+    <input id="cowChatInput" type="text" autocomplete="off" maxlength="300"
+      placeholder="अपना सवाल लिखो… जैसे गाय हीट में नहीं आ रही"
+      aria-label="अपना सवाल Hindi या Hinglish में लिखो">
+    <button type="submit" aria-label="सवाल भेजो">पूछो</button>
+  </form>
 </div>
 
 <nav class="bottom-nav" data-i18n-aria="navAria" aria-label="होमपेज, Feed या पशुपालन Tools"><div class="bottom-nav-in">
@@ -2159,7 +2172,8 @@ document.addEventListener('submit',function(e){
   var CONTACT_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSfZLWC2ZYQz3fU3d5U-ZA8H_qmTGFVWGZtHkJlb2ak9F04JAA/viewform';
   var WA_CHANNEL='https://whatsapp.com/channel/0029Vb9z4KkGOj9eVyAC6Z0n';
   var btn=document.getElementById('cowChatBtn'),panel=document.getElementById('cowChatPanel'),
-      msg=document.getElementById('cowChatMsg'),opts=document.getElementById('cowChatOpts');
+      msg=document.getElementById('cowChatMsg'),opts=document.getElementById('cowChatOpts'),
+      askForm=document.getElementById('cowChatAsk'),askInput=document.getElementById('cowChatInput');
   function setOpen(open){
     panel.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',String(open));
@@ -2186,7 +2200,7 @@ document.addEventListener('submit',function(e){
     }
   }
   function home(){
-    show('नमस्ते पशुपालक भाई! 🙏 मैं गौरी हूँ। बताओ, क्या चाहिए?',[
+    show('नमस्ते पशुपालक भाई! 🙏 मैं गौरी हूँ। नीचे अपना सवाल type करके पूछो, या option चुनो।',[
       {icon:'🎥',label:'वीडियो देखना है',onClick:video},
       {icon:'🧮',label:'हिसाब करना है (Calculator)',onClick:function(){
         setOpen(false);document.getElementById('tabTools').click();
@@ -2220,6 +2234,114 @@ document.addEventListener('submit',function(e){
       {icon:'✉️',label:'अपना सवाल भेजो',onClick:contact}
     ],true);
   }
+
+  /* ===== typing सवाल: Hindi/Hinglish FAQ search (static, कोई AI/API नहीं) =====
+     जवाब सिर्फ़ नीचे लिखी तय जानकारी से आते हैं — इलाज, दवाई का नाम या dose कभी नहीं। */
+  var FAQ=[
+    {k:['repeat breeder','रिपीट ब्रीडर','बार बार हीट','bar bar heat','ai fail','गर्भ नहीं ठहर','garbh nahi','तीन ai','3 ai'],
+     a:'बार-बार AI fail हो तो पहले वजह देखो: हीट का सही समय, चारा और mineral mixture, बच्चेदानी का छिपा संक्रमण, और straw की quality। ब्यांत, हीट और हर AI की तारीख़ record में लिखो। पूरी जानकारी रिपीट ब्रीडिंग Series में है।',act:'video'},
+    {k:['हीट नहीं','heat nahi','heat me nahi','हीट में नहीं','गरम नहीं','garam nahi','हीट कब'],
+     a:'हीट न आने की आम वजहें: ब्यांत के बाद कमज़ोरी, चारे/mineral की कमी, बच्चेदानी की समस्या या चुप हीट (silent heat)। सुबह-शाम ध्यान से देखो और तारीख़ लिखो। लंबे समय से हीट न आए तो डॉक्टर से जाँच कराओ — बिना जाँच hormone मत लगवाओ।',act:'video'},
+    {k:['ai का सही समय','ai ka sahi samay','ai kab','ai karana','ai karwana','ai ka samay','टीका कब लगवाएं','insemination time','हीट के कितने घंटे'],
+     a:'AI का आसान नियम: सुबह हीट दिखे तो शाम को AI, शाम को हीट दिखे तो अगली सुबह AI। हीट दिखने का समय लिखकर रखना सबसे ज़रूरी है।',act:'video'},
+    {k:['गर्भ जांच','pd kab','pregnancy check','गर्भ है या नहीं','garbh jaanch'],
+     a:'गर्भ जांच (PD) AI के करीब 45–60 दिन बाद कराओ। गर्भ जांच किए बिना कोई hormone बिल्कुल मत लगवाओ — गर्भ गिर सकता है। Website के गर्भ Calculator से अपनी तारीख़ें निकाल सकते हो।',act:'tools'},
+    {k:['ब्यांत कब','bachcha kab','delivery date','calving','बच्चा कब होगा','गर्भ कितने दिन'],
+     a:'गाय करीब 280 दिन, भैंस करीब 310 दिन और बकरी/भेड़ करीब 150 दिन में बच्चा देती है। AI की तारीख़ डालकर सही अंदाज़ा गर्भ Calculator से निकालो।',act:'tools'},
+    {k:['mineral','मिनरल','मिनरल मिक्सचर'],
+     a:'Mineral mixture रोज़ के चारे के साथ नियमित देना चाहिए, खासकर दूध देने वाले और ब्यांत के आस-पास वाले पशु को। मात्रा packet के label और पशु की हालत के हिसाब से डॉक्टर से तय करो। कमी से हीट और गर्भ दोनों बिगड़ सकते हैं।',act:'video'},
+    {k:['कीड़े','keede','deworm','कृमिनाशक','पेट के कीड़े'],
+     a:'कीड़ों की दवाई का schedule उम्र और मौसम के हिसाब से होता है — बछड़े में जल्दी शुरू होता है, बड़े पशु में नियमित अंतर पर। सही अंतर टीका/कृमिनाशक Calculator में डालकर अगली date निकालो। दवाई और मात्रा वजन देखकर डॉक्टर तय करेगा।',act:'tools'},
+    {k:['टीका','vaccine','vaccination','टीकाकरण'],
+     a:'टीकाकरण का schedule बीमारी और इलाके के हिसाब से बदलता है, इसलिए अपना टीका कार्ड संभालकर रखो। पिछली तारीख़ और अंतर Calculator में डालो, अगली date मिल जाएगी। पक्का schedule नज़दीकी पशु चिकित्सालय से confirm करो।',act:'tools'},
+    {k:['थनैला','mastitis','थन सूज','दूध में छीछड़े','than sujan'],
+     a:'थन साफ़ और सूखा रखो, दूध निकालने से पहले-बाद हाथ और थन धोओ। बीमार थन का दूध अलग निकालो, बछड़े को मत पिलाओ। थन गरम/सूजा हो या दूध में छीछड़े हों तो डॉक्टर को तुरंत दिखाओ।',act:'nddb'},
+    {k:['पेट फूल','afara','अफारा','bloat','pet phool'],
+     a:'हरा चारा एकदम ज़्यादा खाने से पेट फूलता है। पशु को चलाओ और आगे का हिस्सा ऊँचा रखो। साँस फूले, पशु गिरे या पेट तेज़ी से बढ़े तो डॉक्टर को तुरंत बुलाओ — ये emergency हो सकती है।',act:'nddb'},
+    {k:['दस्त','dast hain','dast hai','dast','diarrhea','loose motion','पतला गोबर'],
+     a:'साफ़ पानी बार-बार पिलाओ, खराब/सड़ा चारा बंद करो और हल्का सूखा चारा दो। बछड़े को दस्त हों, खून आए या पशु सुस्त पड़े तो डॉक्टर को तुरंत दिखाओ।',act:'nddb'},
+    {k:['बुखार','bukhar','fever','तापमान'],
+     a:'पशु को छाँव में रखो, साफ़ पानी पिलाओ और शरीर पर गीला कपड़ा फेरो। खाना बंद कर दे, काँपे या बुखार न उतरे तो डॉक्टर को दिखाओ — बिना जाँच दवाई मत दो।',act:'nddb'},
+    {k:['दूध कम','doodh kam','milk kam','दूध घट'],
+     a:'दूध घटने की वजहें: चारे-पानी की कमी, गर्मी, हीट, थनैला या बीमारी की शुरुआत। पहले चारा, साफ़ पानी और थन check करो। साथ में बुखार या खाना बंद हो तो डॉक्टर को दिखाओ।',act:'video'},
+    {k:['बछड़ा','bachda','bachde','bachdi','calf','बछड़ी'],
+     a:'बछड़े के लिए सबसे ज़रूरी: जन्म के बाद जल्दी खीस (colostrum), साफ़-सूखी जगह, और उम्र के हिसाब से कीड़ों की दवाई व टीका। बछड़ा सुस्त हो, दूध न पिए या दस्त हों तो देर मत करो, डॉक्टर को दिखाओ।',act:'tools'},
+    {k:['चारा','chara','feed','दाना','खाना क्या','fodder'],
+     a:'अच्छा राशन मतलब हरा चारा, सूखा चारा, दाना और mineral mixture का संतुलन — सिर्फ़ दाना बढ़ाने से काम नहीं चलता। साफ़ पानी हमेशा उपलब्ध रखो। पशु की हालत के हिसाब से मात्रा डॉक्टर से तय करो।',act:'video'},
+    {k:['वजन','wajan','weight','कितना वजन'],
+     a:'काँटा न हो तो फीते से छाती का घेरा और शरीर की लंबाई नापो — Website का वजन Calculator (Schaeffer method) अंदाज़ा दे देगा।',act:'tools'},
+    {k:['उम्र','umar','age','दाँत से उम्र'],
+     a:'पशु की उम्र दाँत, जन्म तारीख़ या सींग के छल्लों से अंदाज़ा लगती है — Website के उम्र Calculator में तीनों तरीके दिए हैं।',act:'tools'},
+    {k:['video','वीडियो','series','episode','कब आता'],
+     a:'रिपीट ब्रीडिंग Series 18 से 27 दिसंबर, रोज़ शाम 6:25 बजे — YouTube, Instagram और Facebook पर। नीचे button से पूरी series देखो।',act:'video'},
+    {k:['whatsapp','channel','चैनल','join'],
+     a:'WhatsApp Channel पर रोज़ की टिप्स और मुफ़्त मासिक चार्ट मिलता है। नीचे button से join कर लो।',act:'wa'},
+    {k:['contact','feedback','query','सवाल भेज','बात करनी'],
+     a:'अपना सवाल या feedback नीचे वाले form से भेज दो — नाम, गाँव और सवाल लिखना है।',act:'contact'},
+    {k:['बकरी','bakri','goat'],
+     a:'बकरी पालन की series जल्द आ रही है — पहले सही नस्ल, बाड़ा और चारा, फिर इलाज की बात। तब तक WhatsApp Channel से जुड़ो, वहाँ जानकारी मिलती रहेगी।',act:'wa'},
+    {k:['calculator','हिसाब','tool','तारीख निकाल'],
+     a:'Website पर मुफ़्त Calculator हैं: उम्र, वजन, गर्भ, हीट, Repeat Breeder जाँच और टीका/कृमिनाशक date। नीचे button दबाओ, सीधे Tools खुलेंगे।',act:'tools'},
+    {k:['nddb','घरेलू','gharelu','home remedy'],
+     a:'NDDB की घरेलू उपचार जानकारी नीचे button से देखो — थनैला, पेट फूलना, दस्त और बुखार पर सामान्य देखभाल। गंभीर हालत में डॉक्टर ही सही इलाज करेगा।',act:'nddb'}
+  ];
+  function norm(t){
+    return (' '+String(t||'').toLowerCase().replace(/[?!.,;:'"()\[\]{}|/\\_-]+/g,' ').replace(/\s+/g,' ')+' ');
+  }
+  var BLOCK=['dose','डोज़','डोज','kitni dawai','kitna dena','कितनी दवाई','कितना देना','dawai ka naam','दवाई का नाम',
+             'kaun si dawai','कौन सी दवाई','medicine name','injection kaun','कौन सा इंजेक्शन','ml ','mg ','tablet kitni','गोली कितनी'];
+  var EMERGENCY=['emergency','saans ruk','साँस रुक','behosh','बेहोश','gir gaya','गिर गया','khoon aa','खून आ रहा','zeher','ज़हर'];
+  function actOptions(act){
+    var o=[];
+    if(act==='video')o.push({icon:'🎥',label:'रिपीट ब्रीडिंग Series देखो',href:'https://www.youtube.com/playlist?list=PLMJ21RVNgzPI'});
+    if(act==='tools')o.push({icon:'🧮',label:'Calculator खोलो',onClick:function(){setOpen(false);document.getElementById('tabTools').click();}});
+    if(act==='nddb')o.push({icon:'🌿',label:'NDDB घरेलू उपचार',onClick:nddb});
+    if(act==='wa')o.push({icon:'💬',label:'WhatsApp Channel join करो',href:WA_CHANNEL});
+    if(act!=='contact')o.push({icon:'✉️',label:'अपना सवाल form से भेजो',href:CONTACT_FORM_URL});
+    else o.push({icon:'✉️',label:'Contact / Feedback Form खोलो',href:CONTACT_FORM_URL});
+    return o;
+  }
+  function answer(q){
+    var n=norm(q),i,j;
+    for(i=0;i<EMERGENCY.length;i++){
+      if(n.indexOf(EMERGENCY[i])>-1){
+        show('⚠️ ये emergency लग रही है — chatbot का इंतज़ार मत करो। नज़दीकी पशु डॉक्टर / paravet को तुरंत बुलाओ। पशु को शांत और सुरक्षित जगह रखो।',actOptions('contact'),true);
+        return;
+      }
+    }
+    for(i=0;i<BLOCK.length;i++){
+      if(n.indexOf(BLOCK[i])>-1){
+        show('माफ़ करना भाई, यहाँ दवाई का नाम या dose (मात्रा) नहीं बताई जाती — बिना जाँच दवाई नुकसान कर सकती है। पक्का इलाज पशु को देखकर डॉक्टर ही तय करेगा।\n\nपहले वजह समझने के लिए series देखो, या अपना सवाल form से भेज दो।',actOptions('video'),true);
+        return;
+      }
+    }
+    var best=null,bestScore=0,tokens=n.trim().split(' ');
+    FAQ.forEach(function(f){
+      var score=0;
+      f.k.forEach(function(kw){
+        if(n.indexOf(kw.toLowerCase())>-1)score+=kw.length>4?6:3;
+      });
+      tokens.forEach(function(t){
+        if(t.length<3)return;
+        f.k.forEach(function(kw){if(kw.toLowerCase().indexOf(t)>-1)score+=1;});
+        if(f.a.toLowerCase().indexOf(t)>-1)score+=0.5;
+      });
+      if(score>bestScore){bestScore=score;best=f;}
+    });
+    if(best&&bestScore>=3){
+      show(best.a+'\n\n⚠️ ये सामान्य जानकारी है, इलाज नहीं। गंभीर हालत में डॉक्टर को दिखाओ।',actOptions(best.act),true);
+    }else{
+      show('इस सवाल का पक्का जवाब मेरे पास अभी नहीं है भाई। 🙏\n\nऐसे लिखकर देखो: “गाय हीट में नहीं आ रही”, “AI का सही समय”, “दूध कम हो गया”, “बछड़े को दस्त हैं” — या अपना सवाल form से भेज दो, और WhatsApp Channel से जुड़ो।',actOptions('contact'),true);
+    }
+  }
+  askForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=askInput.value.trim();
+    if(!q)return;
+    askInput.value='';
+    answer(q);
+    panel.querySelector('.cow-chat-body').scrollTop=0;
+  });
   function contact(){
     if(CONTACT_FORM_URL){
       show('नीचे button से form खोलो — नाम, गाँव और अपना सवाल/feedback लिखकर भेज दो।',[
