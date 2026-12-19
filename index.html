@@ -27,9 +27,9 @@
   --shadow:0 18px 40px rgba(91,33,182,.14);--shadow-sm:0 10px 26px rgba(23,18,33,.09);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:150px}
 body{overflow-x:clip;font-family:'Hind',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);
-  font-size:17px;line-height:1.55;padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  font-size:17px;line-height:1.55;padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 h1,h2,h3,.display{font-family:'Baloo 2','Hind',system-ui,sans-serif;line-height:1.15}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -1061,7 +1061,7 @@ body.tools-mode #main,body.tools-mode #feed{display:none}
       <p style="color:#37245e;margin-top:8px" data-i18n="weightHow"><b style="color:#e11d48">A — छाती का घेरा:</b> आगे के पैरों के ठीक पीछे से फीता चारों तरफ घुमाकर नापो, कसकर नहीं, सटाकर।<br>
       <b style="color:#128c4a">B — शरीर की लंबाई:</b> कंधे के आगे वाले हिस्से से पूँछ की जड़ (पीछे की हड्डी) तक सीधी नाप लो।</p>
     </div>
-    <form class="tool-form" id="weightForm">
+    <form class="tool-form" id="weightForm" novalidate>
       <div><label for="wSpecies" data-i18n="chooseAnimal">पशु चुनो</label>
         <select id="wSpecies"><option value="cow" data-i18n="cow">गाय</option><option value="buffalo" data-i18n="buffalo">भैंस</option></select></div>
       <div><label for="wGirth" data-i18n="girthLabel">A — छाती का घेरा</label>
@@ -1676,6 +1676,8 @@ document.querySelectorAll('#ageMethods .chip').forEach(function(b){
     document.getElementById('ageTeethWrap').style.display=ageMethod==='teeth'?'':'none';
     document.getElementById('ageBirthWrap').style.display=ageMethod==='birth'?'':'none';
     document.getElementById('ageHornWrap').style.display=ageMethod==='horn'?'':'none';
+    var r=document.getElementById('ageResult');r.classList.remove('show');r.innerHTML='';
+    delete submittedForms.ageForm;
   });
 });
 document.getElementById('ageForm').addEventListener('submit',function(e){
@@ -1696,7 +1698,16 @@ document.getElementById('ageForm').addEventListener('submit',function(e){
     if(birth>today){showResult('ageResult',L('ये तारीख़ आगे की है','This date is in the future'),
       [L('जन्म की सही तारीख़ डालो','Enter the correct date of birth')],'');return;}
     var days=Math.floor((today-birth)/86400000);
-    var y=Math.floor(days/365),m=Math.floor((days%365)/30),d=days-y*365-m*30;
+    var addMonths=function(dt,n){var yy=dt.getFullYear()+Math.floor((dt.getMonth()+n)/12);
+      var mm=(dt.getMonth()+n)%12;var dd=Math.min(dt.getDate(),new Date(yy,mm+1,0).getDate());
+      return new Date(yy,mm,dd);};
+    var y=today.getFullYear()-birth.getFullYear();
+    var anchor=addMonths(birth,y*12);
+    if(anchor>today){y--;anchor=addMonths(birth,y*12);}
+    var m=(today.getFullYear()-anchor.getFullYear())*12+(today.getMonth()-anchor.getMonth());
+    var anchor2=addMonths(anchor,m);
+    if(anchor2>today){m--;anchor2=addMonths(anchor,m);}
+    var d=Math.floor((today-anchor2)/86400000);
     var ageTxt=LANG==='en'
       ?((y?y+(y===1?' year ':' years '):'')+(m?m+(m===1?' month ':' months '):'')+d+(d===1?' day':' days'))
       :((y?y+' साल ':'')+(m?m+' महीने ':'')+d+' दिन');
@@ -1723,6 +1734,12 @@ document.getElementById('ageForm').addEventListener('submit',function(e){
   }
 });
 
+['wGirth','wLength','wUnit','wSpecies'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){
+    var r=document.getElementById('weightResult');r.classList.remove('show');r.innerHTML='';
+    delete submittedForms.weightForm;
+  });
+});
 /* वजन — Schaeffer method: kg = (छाती घेरा cm)² × लंबाई cm ÷ 10838 */
 document.getElementById('weightForm').addEventListener('submit',function(e){
   e.preventDefault();markSubmitted('weightForm');
@@ -1931,7 +1948,11 @@ function renderFeedChips(){
 }
 function renderFeed(){
   var list=document.getElementById('feedList');list.innerHTML='';
-  feedPosts.forEach(function(post){
+  feedPosts.slice().sort(function(a,b){
+    var ea=a.tag?parseInt(a.tag.replace(/\D/g,''),10):999;
+    var eb=b.tag?parseInt(b.tag.replace(/\D/g,''),10):999;
+    return ea-eb;
+  }).forEach(function(post){
     if(activeKindIdx!==0&&post.kind!==feedKinds[activeKindIdx])return;
     var title=L(post.hi,post.en),key=L(post.khi,post.ken);
     var d=document.createElement('article');d.className='post';
