@@ -233,6 +233,12 @@ h2 .hl{color:var(--purple)} h2 .hlg{color:var(--green)}
 .xlink .arr{width:30px;height:30px;border-radius:50%;background:var(--lav);display:inline-flex;align-items:center;justify-content:center}
 .xpill{background:#f3efff;color:var(--purple);font-weight:700;font-size:.9rem;padding:7px 15px;border-radius:999px}
 .xpill.green{background:#e5f8ec;color:#0b7a3c}
+.learn-sub{font-size:1.12rem;font-weight:800;margin:22px 0 12px}
+.learn-sub .hl{color:var(--purple)}
+.learn-yt{margin:-8px 0 4px}
+.learn-yt a{display:inline-flex;gap:7px;align-items:center;font-weight:800;font-size:.92rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
+.learn-yt a:active{background:var(--lav)}
+.learn-yt img{width:17px;height:17px}
 .xcard.calc-card .ximg{background:linear-gradient(140deg,#7c3aed,#3b1178);display:flex;align-items:center;justify-content:center;gap:6px}
 .xcard.calc-card .ximg::after{display:none}
 @media(max-width:560px){.xcard{grid-template-columns:40% 1fr;min-height:152px}.xcard .xbody{padding:16px}.xcard p{font-size:.95rem}.xpill{display:none}}
@@ -487,7 +493,7 @@ html[lang="en"] .ep.today::before{content:"Today's Episode"}
   </div>
   <div class="top-icons">
     <a href="#tips" data-i18n-aria="searchAria" aria-label="समस्या खोजो"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></a>
-    <a href="#series" data-i18n-aria="seriesAria" aria-label="Series की जानकारी" class="bell"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><i aria-hidden="true"></i></a>
+    <a href="#training" data-i18n-aria="seriesAria" aria-label="Series की जानकारी" class="bell"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><i aria-hidden="true"></i></a>
     <a href="#follow" data-i18n-aria="menuAria" aria-label="मेनू — Follow करो"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
   </div>
 </div></header>
@@ -626,11 +632,20 @@ html[lang="en"] .ep.today::before{content:"Today's Episode"}
 
 <section class="explore-sec" id="training"><div class="wrap">
   <div class="explore-head">
-    <div><span class="sec-tag">TRAINING DIARY</span>
-      <h2 style="margin-bottom:0">Training Diary <span class="hl">| NDDB Jalandhar</span></h2></div>
-    <span class="all">Instagram Reels →</span>
+    <div><span class="sec-tag" data-i18n="learnTag">सीखने की SERIES</span>
+      <h2 style="margin-bottom:0" data-i18n="learnH2">पशुपालन <span class="hl">सीखो</span></h2></div>
+    <span class="all" data-i18n="learnAll">सब Series एक जगह →</span>
   </div>
-  <p class="sec-sub" data-i18n="diarySub" style="margin:-6px 0 18px">NDDB जालंधर AI रिफ्रेशर ट्रेनिंग की झलक — साथ में नया असली Case और कीड़े की दवाई की जानकारी।</p>
+  <p class="sec-sub" data-i18n="diarySub" style="margin:-6px 0 18px">सीखने वाली सारी Series एक जगह — रिपीट ब्रीडिंग के 10 Episode और NDDB जालंधर की Training Diary।</p>
+
+  <h3 class="learn-sub" data-i18n="learnRbH3">रिपीट ब्रीडिंग <span class="hl">Series</span></h3>
+  <a class="series-banner tilt reveal" href="#series" data-i18n-aria="learnRbAria" aria-label="रिपीट ब्रीडिंग Series के सारे Episode देखो" style="text-decoration:none">
+    <b data-i18n="learnRbB">रिपीट ब्रीडिंग Series — 10 Episode</b>
+    <span data-i18n="learnRbS">बार-बार AI फेल क्यों होता है? सारे Episode नीचे देखो ↓</span>
+  </a>
+  <div class="learn-yt"><a href="https://www.youtube.com/playlist?list=PLMJ21RVNgzPI" target="_blank" rel="noopener"><img src="assets/youtube-red.svg" alt=""> <span data-i18n="learnYt">पूरी Series YouTube पर देखो →</span></a></div>
+
+  <h3 class="learn-sub" data-i18n="learnTdH3">Training Diary <span class="hl">| NDDB Jalandhar</span></h3>
 
   <a class="xcard tilt reveal" href="https://www.instagram.com/reel/DhQGgDbpGpm/" target="_blank" rel="noopener" data-i18n-aria="d1Aria" aria-label="Training Diary Part 1 — Instagram पर देखो">
     <span class="ximg"><img src="assets/training-part1.jpg" data-i18n-alt="d1Alt" alt="NDDB जालंधर कैंपस — Training Diary Part 1 का कवर" loading="lazy" style="object-position:50% 26%">
@@ -675,6 +690,8 @@ html[lang="en"] .ep.today::before{content:"Today's Episode"}
       <span class="xpill">▶ 88,965 Views</span></span>
     </span>
   </a>
+
+  <h3 class="learn-sub" data-i18n="learnCaseH3">असली Case <span class="hl">और जानकारी</span></h3>
 
   <a class="xcard tilt reveal" href="https://www.instagram.com/reel/DhIBlB_S4n6/" target="_blank" rel="noopener" data-i18n-aria="d5Aria" aria-label="भैंस के पेशाब में खून — असली Case, Instagram पर देखो">
     <span class="ximg"><img src="assets/case-buffalo.jpg" data-i18n-alt="xCaseAlt" alt="असली केस — भैंस का इलाज करते Vet Praveen" loading="lazy" style="object-position:50% 30%">
@@ -1347,7 +1364,14 @@ xTipsLink:'Read Tips',xTipsPill:'New tips every week',
 xCalcH3:'Free Calculators',
 xCalcP:'Easy calculators for age, weight, pregnancy, heat and vaccination dates.',
 xCalcLink:'Use Now',xCalcPill:'100% Free • No Sign-up',
-diarySub:'A glimpse of the NDDB Jalandhar AI refresher training — plus a new real case and deworming information.',
+learnTag:'LEARNING SERIES',learnH2:'Learn <span class="hl">Livestock Care</span>',learnAll:'All Series in One Place →',
+diarySub:'All learning series in one place — 10 Repeat Breeding episodes and the NDDB Jalandhar Training Diary.',
+learnRbH3:'Repeat Breeding <span class="hl">Series</span>',learnRbAria:'Watch all Repeat Breeding Series episodes',
+learnRbB:'Repeat Breeding Series — 10 Episodes',
+learnRbS:'Why does AI fail again and again? Watch all episodes below ↓',
+learnYt:'Watch the full series on YouTube →',
+learnTdH3:'Training Diary <span class="hl">| NDDB Jalandhar</span>',
+learnCaseH3:'Real Case <span class="hl">&amp; Information</span>',
 watchOnIg:'Watch on Instagram',
 d1Aria:'Training Diary Part 1 — watch on Instagram',d1Alt:'NDDB Jalandhar campus — Training Diary Part 1 cover',
 d1P:'NDDB Jalandhar AI refresher training — the journey begins.',
